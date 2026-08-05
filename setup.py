@@ -11,7 +11,7 @@ setup(
     description="Generate tracked-change redlines for Foreign Affairs Manual policy documents",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/yourusername/fam-redline",
+    url="https://github.com/shinyben/whats-up-fam",
     packages=find_packages(),
     classifiers=[
         "Programming Language :: Python :: 3",
