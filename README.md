@@ -1,8 +1,8 @@
 # What's up (with the) FAM?
 
-To the American public, the Foreign Affairs Manual (FAM) - the operating manual for the State Department - has always been edited silently. State of the art for granular diffs has been something along the lines of a manual side-by-side of two 10,000 page documents that are each split across 1,000 webpages. This opacity prevents accountability, as not knowing what changes have been made to State Department policy makes it harder to oppose them.
+To the American public, the Foreign Affairs Manual (FAM) - the operating manual for the State Department - has always been edited silently. State of the art for granular comparison has been something along the lines of a manual side-by-side of two 10,000 page documents that are each split across 1,000 webpages. In other words, granular comparison was not feasible. This opacity prevents accountability, as not knowing what changes have been made to State Department policy makes those changes it harder to oppose.
 
-This tool makes these changes transparent. It shows exactly what changed and at what times, so decisions that affect American foreign policy can't hide behind de facto secrecy anymore. Input two dates and the Internet Archive compiles the full FAM for each and redlines it for you, as well as showing you the most substantive changes, how many changes were made per subsection, and other relevant analytics.
+This tool makes Foreign Affairs Manual changes transparent. It shows exactly what changed and at what times, so decisions that affect American foreign policy can't hide behind de facto secrecy anymore. Input two dates and the Internet Archive compiles the full FAM for each and redlines it for you, as well as showing you the most substantive changes, how many changes were made per subsection, and other relevant analytics.
 
 ## Quick Start
 
@@ -13,7 +13,7 @@ pip install -r requirements.txt
 python -m fam_redline
 ```
 
-When prompted:
+When prompted, e.g.:
 - Start date: `2025-01-19`
 - End date: `2026-08-03`
 
@@ -30,20 +30,14 @@ pip install -r requirements.txt
 python -m fam_redline
 ```
 
-Or install for development:
-```bash
-pip install -e .
-fam-redline
-```
-
 ## Usage Examples
 
 Compare policy before/after specific events or time periods:
 
 ```bash
-# Before/after Trump administration transition
-Start date: 2025-01-20
-End date: 2025-06-01
+# Before Trump administration vs. current version
+Start date: 2025-01-19
+End date: [Today's date]
 
 # Specific quarterly comparison
 Start date: 2025-01-01
@@ -73,38 +67,20 @@ Open redline DOCX files in Microsoft Word to review, accept/reject, or print cle
 
 ## How It Works
 
+0. **Claude**: 'nuff said
 1. **Fetch**: Wayback Machine (historical dates) + live fam.state.gov (current)
 2. **Parse**: HTML → normalized IR (blocks: headings, paragraphs, tables)
 3. **Diff**: Block-level comparison with word-level diffs for modified content
 4. **Redline**: OOXML `<w:ins>/<w:del>` tracking for native Word tracked changes
-5. **Filter**: Blacklist trivial changes (dates, spaces, version numbers)
+5. **Filter**: Blocklist trivial changes (dates, spaces, version numbers)
 6. **Output**: DOCX documents + Excel analytics
-
-## Use Cases
-
-- **Policy transparency**: Track what changed and when across State Department policy
-- **Academic research**: Analyze administrative policy evolution over time
-- **FOIA analysis**: Compare archived vs current policy versions
-- **Advocacy**: Document policy shifts for public interest work
 
 ## Limitations
 
-- Requires Internet Archive captures (some FAM volumes unavailable before May 2025)
-- Cannot track changes to links/references (text content only)
+- Requires Internet Archive captures
+- Cannot track changes to linked/referenced materials (text content only)
 - Table changes marked as whole-table add/remove, not cell-level diffs
 - Performance: ~15-30 minutes for full 1,160+ subchapters on first run
-
-## Contributing
-
-This tool works best with community improvements:
-
-- Add support for other State Dept policy manuals
-- Improve date/version pattern detection for better filtering
-- Better table diffing strategies
-- Performance optimizations for large runs
-- Bug reports and edge cases
-
-MIT licensed — fork, modify, and submit PRs.
 
 ## Citation
 
@@ -126,7 +102,3 @@ MIT License — see LICENSE file.
 ## Questions & Feedback
 
 Found a bug? Interested in using this for your research or newsroom? Open an issue or reach out.
-
-To the American public, the Foreign Affairs Manual (FAM) - the operating manual for the State Department - has always been edited silently. State of the art for granular diffs has been something along the lines of a manual side-by-side of two 10,000 page documents that are each split across 1,000 webpages. This opacity prevents accountability, as not knowing what changes have been made to State Department policy makes it harder to oppose them.
-
-This tool makes these changes transparent. It shows exactly what changed and at what times, so decisions that affect American foreign policy can't hide behind de facto secrecy anymore. Input two dates and the Internet Archive compiles the full FAM for each and redlines it for you, as well as showing you the most substantive changes, how many changes were made per subsection, and other relevant analytics.
