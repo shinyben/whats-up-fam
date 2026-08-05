@@ -1,5 +1,6 @@
 """Wayback Machine CDX API client."""
 import urllib.request
+import urllib.parse
 import json
 from datetime import datetime
 
@@ -38,6 +39,3 @@ def find_closest_capture(url: str, target_date: str) -> dict:
 def get_wayback_url(base_url: str, timestamp: str) -> str:
     """Construct Wayback Machine URL for given timestamp."""
     return f"https://web.archive.org/web/{timestamp}/{base_url}"
-
-
-import urllib.parse
